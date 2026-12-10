@@ -1,0 +1,47 @@
+C_1a upper-bound certificate (step-function witness, exact verifiers, refinement code)
+Copyright 2026 BalAlperen
+
+This product is a derivative work. Lineage and credits:
+
+1. Heights lineage. The witness descends, by further optimisation, from the
+   N = 2,097,152 step-function witness `c1a_n2097152.i64le.gz` published by
+   Yao Lin (@synsis) in synsis/CanonLeanBridge, records/WorldRecord_C1a, commit
+   b58e36471f32b849fbba00b4cbc7692d723bedc8 (Apache License 2.0), which was
+   itself warm-started from Matt Van Horn's N = 2,097,152 witness in
+   mvanhorn/beat-alphaevolve, commit cef354d1d59d6bb0b7e818ec2726830d3134aca8
+   (MIT License, Copyright (c) 2026 Matt Van Horn), which descends from the
+   N = 262,144 witnesses of W. Kirschenman and J. Hurst cited on the
+   optimizationproblems 1a page.
+
+2. Split method. The asymmetric two-level cell split used here ("XI" affine
+   fibre split followed by a uniform "R" dipole split) is the construction of
+   Jonas J. Gebendorfer, "XI-R, dyadic refinement of an upper bound for the
+   first autoconvolution constant", doi:10.5281/zenodo.24974169. We apply it on
+   a coarser lattice and re-tune its parameters on exact scores; the method is
+   his.
+
+3. This repository's own contribution: exact-gap staggered pair-transfer
+   polishing, the observation that the 2,097,152-cell witness block-sums to
+   262,144 cells with negligible loss, the coarse-lattice application and
+   tuning of the split, and the verifiers. Prepared with AI assistance
+   (Anthropic Claude; an external model was consulted for the split analysis).
+
+The MIT License text of the Van Horn ancestor:
+
+  Permission is hereby granted, free of charge, to any person obtaining a copy
+  of this software and associated documentation files (the "Software"), to deal
+  in the Software without restriction, including without limitation the rights
+  to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+  copies of the Software, and to permit persons to whom the Software is
+  furnished to do so, subject to the following conditions:
+
+  The above copyright notice and this permission notice shall be included in all
+  copies or substantial portions of the Software.
+
+  THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+  IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+  FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+  AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+  LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+  OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+  SOFTWARE.

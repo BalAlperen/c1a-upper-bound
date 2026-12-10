@@ -1,0 +1,4 @@
+verify/verify_1a
+verify/verify_1a.exe
+verify/*.pdb
+__pycache__/
