@@ -1,47 +1,80 @@
-C_1a upper-bound certificate (step-function witness, exact verifiers, refinement code)
+C_1a upper-bound certificate (step-function witnesses, exact verifier, logs, refinement scripts)
 Copyright 2026 BalAlperen
 
-This product is a derivative work. Lineage and credits:
+This repository is a DERIVATIVE WORK. Lineage, credits and changes:
 
-1. Heights lineage. The witness descends, by further optimisation, from the
-   N = 2,097,152 step-function witness `c1a_n2097152.i64le.gz` published by
-   Yao Lin (@synsis) in synsis/CanonLeanBridge, records/WorldRecord_C1a, commit
-   b58e36471f32b849fbba00b4cbc7692d723bedc8 (Apache License 2.0), which was
-   itself warm-started from Matt Van Horn's N = 2,097,152 witness in
-   mvanhorn/beat-alphaevolve, commit cef354d1d59d6bb0b7e818ec2726830d3134aca8
-   (MIT License, Copyright (c) 2026 Matt Van Horn), which descends from the
-   N = 262,144 witnesses of W. Kirschenman and J. Hurst cited on the
-   optimizationproblems 1a page.
+1. Heights lineage (Hurst -> Kirschenman -> Van Horn -> Lin -> this repository).
 
-2. Split method. The asymmetric two-level cell split used here ("XI" affine
-   fibre split followed by a uniform "R" dipole split) is the construction of
-   Jonas J. Gebendorfer, "XI-R, dyadic refinement of an upper bound for the
-   first autoconvolution constant", doi:10.5281/zenodo.24974169. We apply it on
-   a coarser lattice and re-tune its parameters on exact scores; the method is
-   his.
+   The starting point was the file `c1a_n2097152.i64le.gz` (SHA-256
+   e48427f4deb5215ac04728214a0656dfd7b879c18942e096dd6ef760e24c8ec9) published
+   by Yao Lin (@synsis) in synsis/CanonLeanBridge, records/WorldRecord_C1a, at
+   commit b58e36471f32b849fbba00b4cbc7692d723bedc8.
+     Copyright 2026 CanonLeanBridge Contributors
+   It is distributed under that repository's LICENSE file, which is headed
+   "Apache License, Version 2.0" (an abridged text of that licence).
 
-3. This repository's own contribution: exact-gap staggered pair-transfer
-   polishing, the observation that the 2,097,152-cell witness block-sums to
-   262,144 cells with negligible loss, the coarse-lattice application and
-   tuning of the split, and the verifiers. Prepared with AI assistance
-   (Anthropic Claude; an external model was consulted for the split analysis).
+   CHANGES: every `heights_*.i64le.gz` file in this repository is a modified
+   derivative of that file. All heights were changed: polished at
+   N = 2,097,152, block-summed by 8 and rescaled, then split and rescaled once
+   (N = 1,048,576) and twice (N = 4,194,304).
 
-The MIT License text of the Van Horn ancestor:
+   According to the 1a page of teorth/optimizationproblems, Lin's file was
+   warm-started from Matt Van Horn's N = 2,097,152 heights
+   (mvanhorn/beat-alphaevolve @ cef354d1d59d6bb0b7e818ec2726830d3134aca8),
+   which were warm-started from Will Kirschenman's N = 262,144 heights
+   (willk30/optimization-certificates @ c1ead4cfdde623a57d3a60f8b8abe56337095927),
+   which refined Josh Hurst's N = 262,144 heights
+   (josh-hurst/c1a-n262144-lean @ 4a317a4f5819308ed7fbb91332a78479e9554ae6).
+   Those three repositories carry the MIT License; their notices are
+   reproduced at the end of this file.
 
-  Permission is hereby granted, free of charge, to any person obtaining a copy
-  of this software and associated documentation files (the "Software"), to deal
-  in the Software without restriction, including without limitation the rights
-  to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-  copies of the Software, and to permit persons to whom the Software is
-  furnished to do so, subject to the following conditions:
+2. Split method.
 
-  The above copyright notice and this permission notice shall be included in all
-  copies or substantial portions of the Software.
+   The asymmetric two-level cell split used here is the XI-R construction of
+   Jonas Jakob Gebendorfer, "An explicit integer construction and an
+   adjacent-lag gap refinement for the Sidon-set autoconvolution constant",
+   doi:10.5281/zenodo.24974169 (CC-BY-4.0; reference [Geb2026xir] on the 1a
+   page). We apply it on a coarser lattice, add a quadratic term and an affine
+   profile to its parameters, and tune them on exact scores. The construction
+   is his. The description of the split in README.md is in our own words,
+   based on the 1a page's table row; we did not read the manuscript.
 
-  THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-  IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-  FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-  AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-  LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-  OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
-  SOFTWARE.
+3. Polish method.
+
+   The staggered pair / sub-cell move family used in step 1 of README.md comes
+   from the constant-1b record chain on the same site (Sonny [Son2026c],
+   F. Malko [Malko2026], and its later use by J. P. Samar and Y. Lin). What is
+   ours is only the variant that computes per-lag gaps on an exact integer
+   base.
+
+4. This repository's own contribution: that exact-gap variant, the measurement
+   that the polished N = 2,097,152 witness can be block-summed to N = 262,144
+   at a cost of about 2.3e-15, the coarse-lattice application and tuning of
+   the split, and the checkers. All of it was prepared with AI assistance
+   (Anthropic Claude under the submitter's direction; Google Gemini via
+   Antigravity was consulted on the split analysis).
+
+--------------------------------------------------------------------------
+MIT License
+
+Copyright (c) 2026 Matt Van Horn
+Copyright (c) 2026 Will Kirschenman
+Copyright (c) 2026 Josh Hurst
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.

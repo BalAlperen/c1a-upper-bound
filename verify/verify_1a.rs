@@ -1,4 +1,4 @@
-// Independent zero-float exact checker for C_1a step witnesses (shares no code with stagger_1a.py).
+// Zero-float exact checker for C_1a step witnesses (written separately from, and sharing no code with, stagger_1a.py).
 // M_k = sum_i a_i a_{k-i}, k = 0..2N-2 (autoconvolution), via six-prime NTT (p < 2^32, 2^26 | p-1)
 // + Garner mixed-radix digits; the maximum is found by lexicographic digit comparison (exact).
 // Product of primes ~2^184 > N * max(a)^2 for N <= 2^25, a_i <= 2^52.
