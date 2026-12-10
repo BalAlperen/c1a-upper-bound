@@ -36,8 +36,9 @@ This repository is a DERIVATIVE WORK. Lineage, credits and changes:
    doi:10.5281/zenodo.24974169 (CC-BY-4.0; reference [Geb2026xir] on the 1a
    page). We apply it on a coarser lattice, add a quadratic term and an affine
    profile to its parameters, and tune them on exact scores. The construction
-   is his. The description of the split in README.md is in our own words,
-   based on the 1a page's table row; we did not read the manuscript.
+   is his. Our implementation and the description of the split in README.md
+   follow the [Geb2026xir] row of the 1a page's table and are in our own
+   words.
 
 3. Polish method.
 
